@@ -43,3 +43,8 @@ def deletepressure(request, pk):
     if request.method == 'POST':
         pressure.delete()
     return redirect('pressurelist')
+
+
+
+def text(request):
+    return redirect('pressurelist')
