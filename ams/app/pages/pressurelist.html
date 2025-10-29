@@ -1,0 +1,34 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2>Pressure List</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Model Name</th>
+                <th>Input Resistance (From - To)</th>
+                <th>Output Resistance (From - To)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pressure in pressures %}
+            <tr>
+                <td>{{ pressure.modelname }}</td>
+                <td>{{ pressure.inputresistancefrom }} - {{ pressure.inputresistanceto }}</td>
+                <td>{{ pressure.outputresistancefrom }} - {{ pressure.outputresistanceto }}</td>
+                <td>
+                    <a href="{% url 'updatepressure' pressure.id %}" class="btn btn-info btn-sm">Edit</a>
+                    <form method="post" action="{% url 'deletepressure' pressure.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

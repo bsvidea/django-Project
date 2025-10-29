@@ -1,0 +1,73 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>{{ form.instance.pk|default:"Add Pressure <span><small><a href='/pressures/'>View Pressure List</a></small></span>" }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group row mb-1">
+            <div class="col-md-12">
+                <label for="modelname">Model Name</label>
+                {{ form.modelname }}
+            </div>
+        </div>
+
+        <div class="form-group row mb-1">
+            <div class="col-md-6">
+                <label for="inputresistancefrom">Input Resistance From</label>
+                {{ form.inputresistancefrom }}
+            </div>
+            <div class="col-md-6">
+                <label for="inputresistanceto">Input Resistance To</label>
+                {{ form.inputresistanceto }}
+            </div>
+        </div>
+    
+        <div class="form-group row mb-1">
+            <div class="col-md-6">
+                <label for="outputresistancefrom">Output Resistance From</label>
+                {{ form.outputresistancefrom }}
+            </div>
+            <div class="col-md-6">
+                <label for="outputresistanceto">Output Resistance To</label>
+                {{ form.outputresistanceto }}
+            </div>
+        </div>
+    
+        <div class="form-group row mb-1">
+            <div class="col-md-6">
+                <label for="zeroabsolutefrom">Zero Absolute From</label>
+                {{ form.zeroabsolutefrom }}
+            </div>
+            <div class="col-md-6">
+                <label for="zeroabsoluteto">Zero Absolute To</label>
+                {{ form.zeroabsoluteto }}
+            </div>
+        </div>
+    
+        <div class="form-group row mb-1">
+            <div class="col-md-6">
+                <label for="fsofrom">FSO From</label>
+                {{ form.fsofrom }}
+            </div>
+            <div class="col-md-6">
+                <label for="fsoto">FSO To</label>
+                {{ form.fsoto }}
+            </div>
+        </div>
+    
+        <div class="form-group row mb-1">
+            <div class="col-md-6">
+                <label for="insulation">Insulation</label>
+                {{ form.insulation }}
+            </div>
+            <div class="col-md-6">
+                <label for="nonlinearity">Nonlinearity</label>
+                {{ form.nonlinearity }}
+            </div>
+        </div>    
+
+        <button type="submit" class="btn btn-success">Submit</button>
+    </form>
+    
+</div>
+{% endblock %}

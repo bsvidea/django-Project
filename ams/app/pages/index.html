@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header img
+        {
+            width: 100vw;
+        }
+        .myrow
+        {
+            height:100vh;
+        }
+        li{
+            padding:.25vw;
+            background-color: white;
+            margin:.25vw;
+            text-align: center;
+        }
+        li:hover{
+            background-color: silver;
+            color:white;
+        }
+        ul
+        {
+            list-style: none;
+        }
+        a
+        {
+            text-decoration: none;
+        }
+
+    </style>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    {% load static %}
+    <header> 
+        <img src="{% static '/images/headlogo.jpg' %}" alt="My image">
+    </header> 
+    <main>
+        <section>
+            <div class="container-fluid">
+                <div class="row myrow">
+                    <div class="col-lg-2  bg-primary">
+                        <div>
+                            <h3 class="text-center text-white display-6">Navigator</h3>
+                        </div>
+                        <div class="accordion" id="menulist">
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" id="menuhead1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                  Users
+                                </button>
+                              </h2>
+                              <div id="collapseOne" class="accordion-collapse collapse " aria-labelledby="menuhead1" data-bs-parent="#menulist">
+                                <div class="accordion-body">
+                                  <ul>
+                                    <li>Add</li>
+                                    <li>Edit</li>
+                                    <li>Delete</li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" id="menuhead2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                  Model
+                                </button>
+                              </h2>
+                              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="menuhead2" data-bs-parent="#menulist">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li><a href="/transducer">Transducer</li></a>
+                                        <li><a href="/transmitter">Transmitter</li></a>
+                                      </ul>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" id="menuhead3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                  Calibration
+                                </button>
+                              </h2>
+                              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="menuhead3" data-bs-parent="#menulist">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>New</li>
+                                        <li>View</li>
+                                        <li>Draft</li>
+                                    </ul>
+                                    
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                    </div>
+                    <div class="col-lg-10">
+                        {% block content %} 
+
+                        {% endblock %} 
+    
+                    </div>
+                    
+                </div>    
+            </div>
+        </section>
+    </main>
+    <footer> 
+    </footer> 
+</body>
+</html>
